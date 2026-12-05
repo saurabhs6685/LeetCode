@@ -1,7 +1,9 @@
-import java.util.Arrays;
+
+import java.util.*;
 
 class Solution {
     public int minMoves2(int[] nums) {
+
         Arrays.sort(nums);
 
         int median = nums[nums.length / 2];
