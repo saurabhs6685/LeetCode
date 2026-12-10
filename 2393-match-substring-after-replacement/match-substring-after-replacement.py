@@ -4,13 +4,11 @@ class Solution:
         mp = {}
 
         for a, b in mappings:
-            if a not in mp:
-                mp[a] = set()
-            mp[a].add(b)
+            mp.setdefault(a, set()).add(b)
 
-        n, m = len(s), len(sub)
+        m = len(sub)
 
-        for i in range(n - m + 1):
+        for i in range(len(s) - m + 1):
             match = True
 
             for j in range(m):
