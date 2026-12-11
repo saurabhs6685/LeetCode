@@ -4,48 +4,44 @@ class Solution {
         int n = s.length();
         int m = t.length();
 
-        int[] prefix = new int[n + 1];
-        int[] suffix = new int[n + 1];
+        int[] left = new int[n + 1];
+        int[] right = new int[n + 1];
 
+        java.util.Arrays.fill(left, m);
+        java.util.Arrays.fill(right, -1);
+
+        left[0] = -1;
         int j = 0;
 
-        for (int i = 0; i < n; i++) {
-            while (j < m && s.charAt(i) != t.charAt(j)) {
+        for (int i = 1; i <= n; i++) {
+            while (j < m && t.charAt(j) != s.charAt(i - 1)) {
                 j++;
             }
 
-            if (j == m) {
-                prefix[i + 1] = m + 1;
-            } else {
-                j++;
-                prefix[i + 1] = j;
-            }
+            if (j == m) break;
+
+            left[i] = j++;
         }
 
+        if (left[n] != m) return true;
+
+        right[n] = m;
         j = m - 1;
-        suffix[n] = m;
 
         for (int i = n - 1; i >= 0; i--) {
-            while (j >= 0 && s.charAt(i) != t.charAt(j)) {
+            while (j >= 0 && t.charAt(j) != s.charAt(i)) {
                 j--;
             }
 
-            if (j < 0) {
-                suffix[i] = -1;
-            } else {
-                suffix[i] = j;
-                j--;
-            }
-        }
+            if (j < 0) break;
 
-        if (prefix[n] <= m) {
-            return true;
+            right[i] = j--;
         }
 
         for (int i = 0; i < n; i++) {
-            if (prefix[i] <= m &&
-                suffix[i + 1] >= 0 &&
-                prefix[i] < suffix[i + 1]) {
+            if (left[i] != m &&
+                right[i + 1] != -1 &&
+                left[i] + 1 < right[i + 1]) {
                 return true;
             }
         }
